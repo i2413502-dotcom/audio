@@ -11,7 +11,14 @@ define('IDIOMAS', ['es-ES']);            // Ajusta o agrega idiomas: 'en-US', 'e
 define('MODELO', 'long');                // 'long' funciona bien para audios cortos y largos
 define('TAMANO_MAXIMO_MB', 10);          // recognize() síncrono soporta audio de hasta ~10MB / 60s
 
-putenv('GOOGLE_APPLICATION_CREDENTIALS=' . __DIR__ . '/credenciales/mi-clave.json');
+// En Render, la variable GOOGLE_APPLICATION_CREDENTIALS ya viene definida
+// apuntando al Secret File (/etc/secrets/mi-clave.json). En XAMPP local,
+// como esa variable no existe, se usa la ruta normal dentro del proyecto.
+$rutaCredenciales = getenv('GOOGLE_APPLICATION_CREDENTIALS');
+if (!$rutaCredenciales) {
+    $rutaCredenciales = __DIR__ . '/credenciales/mi-clave.json';
+}
+putenv('GOOGLE_APPLICATION_CREDENTIALS=' . $rutaCredenciales);
 
 require __DIR__ . '/vendor/autoload.php';
 
